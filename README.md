@@ -114,7 +114,7 @@ Bed warnings use a 0.1 mm tolerance and are advisory; they do not know a complet
 >
 > **By downloading, using, modifying, or incorporating this project or any part of it, you acknowledge these hazards, accept the risks, and agree to these terms to the fullest extent permitted by applicable law. If you do not accept them, do not use the project.**
 
-Software Abort, camera monitoring, and software permission switches do not replace physical interlocks or emergency stopping equipment. Do not leave an operating laser unattended. The hazard class of an accessible beam and the classification of a complete enclosed product are not necessarily the same.
+Software Abort of jobs in progress and software emergency-stop functions may fail or be delayed; they do not guarantee that laser emission or motion will stop. The software-malfunction liability disclaimer above includes failures of these functions. Software Abort, software emergency-stop functions, camera monitoring, and software permission switches do not replace physical interlocks or hardware emergency-stop equipment. Do not leave an operating laser unattended. The hazard class of an accessible beam and the classification of a complete enclosed product are not necessarily the same.
 
 ## Development, validation, and contributions
 
