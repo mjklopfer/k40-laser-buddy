@@ -6,7 +6,7 @@ The software running on the Raspberry Pi accepts **Ruida RD (`.rd`) and G-code f
 
 Send a job from LightBurn or upload a file, review its conversion settings, and run it through the dedicated USB worker. The browser brings the queue, camera, controller status, and diagnostics together. File translation and live network capture are separate capabilities: live LightBurn Ruida interoperability testing remains incomplete; see the supported paths below.
 
-> **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser cutter can start a fire or cause serious injury. Stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
+> **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser cutter can start a fire or cause serious injury. Use common sense—stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
 
 **Experimental hardware-control software and design reference—not a certified machine control or safety system.** Read the [hazard and liability disclaimer](#laser-hazards-assumption-of-risk-and-liability-disclaimer) before connecting hardware.
 
