@@ -40,3 +40,17 @@ fully represented by the pip snapshot.
 Before distributing, verify the shipped inventory, retained notices, and exact
 dependency versions. Preserve applicable upstream licenses. Evaluated projects
 listed above are references, not claims that their implementations are included.
+
+## License review for this release
+
+Project-authored code is GPL-3.0-or-later (see LICENSE and README).
+MeerK40t is MIT-licensed; retain its copyright and permission notice when
+redistributing its code. The external K40 Whisperer 0.71 nano_library.py
+header grants GPL version 2 or any later version (GPL-2.0-or-later). The
+worker imports that library directly in-process, although the desktop
+Whisperer network bridge is not implemented and the library is not vendored.
+GPL-3.0-or-later was selected for this integrated application to accommodate
+that dependency. External dependencies keep their own licenses; this does not
+relicense them. When distributing a combined package, supply the applicable
+notices and corresponding source as required by those licenses. Merely
+consulting a project does not incorporate or relicense its implementation.

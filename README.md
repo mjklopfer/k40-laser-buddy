@@ -90,7 +90,7 @@ Bed warnings use a 0.1 mm tolerance and are advisory; they do not know a complet
 >
 > Use of a Class IV laser is inherently dangerous. K40 machines can add further uncertainty: some models lack effective interlocks, motion-control quality varies, and repairs, modifications, hacks, and custom wiring can change how a machine behaves. Laser exposure, fire, electrical hazards, fumes, unexpected motion, and control failures can cause serious injury, property damage, or death.
 >
-> This project is provided **AS IS and AS AVAILABLE**, as an experimental design reference, without warranties or guarantees of any kind. Evaluate it, modify it for your needs and setup, and independently verify your hardware, wiring, safeguards, software, and operating procedures. You accept sole responsibility for installation, modification, operation, supervision, use, and misuse.
+> This solution is provided **free of charge as a concept and design example**, **AS IS and AS AVAILABLE**, without warranties or guarantees of any kind. To the fullest extent permitted by applicable law, the authors and contributors assume no liability for use of this solution, in part or in whole. Evaluate it, modify it for your needs and setup, and independently verify your hardware, wiring, safeguards, software, and operating procedures. You accept sole responsibility for installation, modification, operation, supervision, use, and misuse.
 >
 > **To the fullest extent permitted by applicable law, the authors and contributors accept ZERO responsibility—none, zilch, nada—and disclaim all liability for any claim, loss, injury, property damage, death, or other damage arising from or related to this project or any part of it, whether used as supplied, modified, combined with other systems, or misused. They are not liable for ANYTHING you do with it.**
 >
@@ -116,7 +116,7 @@ Use [TODO.md](TODO.md) for planned work and [DESIGN_REVIEW.md](DESIGN_REVIEW.md)
 
 See [THIRD_PARTY.md](THIRD_PARTY.md) for runtime dependencies and other GitHub projects consulted, and [requirements-installed.txt](requirements-installed.txt) for the development environment's pip snapshot. Preserve upstream notices and comply with each dependency's license.
 
-**Publication preparation:** this repository does not yet include a project `LICENSE` file. The maintainer must select the project's distribution license before describing it as licensed open-source software. The liability disclaimer is not a substitute for a license and does not alter third-party licenses.
+Copyright (C) 2026 K40 Laser Buddy contributors. This project is licensed under the **GNU General Public License, version 3 or (at your option) any later version** (`GPL-3.0-or-later`); see [LICENSE](LICENSE). It is distributed without warranty. The hazard disclaimer supplements the license's warranty and liability provisions; it does not restrict the rights granted by the license or change third-party licenses. Providing this project free of charge does not prohibit redistribution or commercial use under the GPL.
 
 ## Power calibration and position reference
 
