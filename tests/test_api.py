@@ -254,7 +254,7 @@ def test_homing_notice_tracks_saved_mode_without_claiming_motion(client):
 
 def test_disabled_camera_is_quiet_and_persisted(client):
     settings=client.get('/api/v1/machine-config').json()['settings']
-    assert settings['camera']=={'enabled':True,'source':'picamera2','camera_index':0}
+    assert settings['camera']=={'enabled':True,'source':'picamera2','camera_index':0,'rotation':0,'flip_horizontal':False,'flip_vertical':False}
     result=client.put('/api/v1/camera/config',json={'enabled':False,'source':'picamera2','camera_index':0})
     assert result.status_code==200 and result.json()['error'] is None
     assert result.json()['enabled'] is False
@@ -537,3 +537,15 @@ def test_global_stop_cancels_simulation_without_deleting(client,monkeypatch):
     assert client.post('/api/v1/controller/stop').status_code==200
     after=client.get('/api/v1/jobs/'+j['id']).json()
     assert after['state']=='queued' and after['summary']['returned_to_queue_at']
+
+
+def test_camera_orientation_persists_and_rejects_invalid_rotation(client):
+    payload={'enabled':False,'source':'picamera2','camera_index':0,
+             'rotation':90,'flip_horizontal':True,'flip_vertical':False}
+    assert client.put('/api/v1/camera/config',json=payload).status_code==200
+    assert client.get('/api/v1/machine-config').json()['settings']['camera']==payload
+    from machine_config import MachineConfig
+    saved=MachineConfig.model_validate_json((Path(os.environ['K40_DATA'])/'machine-config.json').read_bytes())
+    assert saved.camera.model_dump()==payload
+    assert client.put('/api/v1/camera/config',json={**payload,'rotation':45}).status_code==422
+    assert client.get('/api/v1/machine-config').json()['settings']['camera']==payload

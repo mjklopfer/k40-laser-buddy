@@ -192,3 +192,13 @@ service uses Picamera2. Other compatible CSI cameras are expected to work
 subject to capture-configuration support, but are untested. General USB webcam
 support requires an additional capture backend and is planned; an OS-supported
 USB camera is not automatically supported by the current portal camera service.
+
+### Camera rotation and mirroring
+
+Under **Configuration → Camera**, select clockwise rotation (0°, 90°, 180°,
+or 270°) and optional horizontal/vertical flips, then **Save camera settings**.
+For an upside-down mount, start with 180°. Rotation happens first; flips then
+refer to the displayed image. Settings persist in the machine configuration
+across restarts, apply to the dashboard and MJPEG stream, and remain selected
+when changing cameras. Defaults leave the image unchanged. These settings do
+not change laser coordinates or job geometry.

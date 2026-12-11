@@ -129,3 +129,5 @@ Homing completion fix: 24 execution tests passed on Pi staging, including Busy-t
 The isolated Raspberry Pi staging suite passed 111 tests with USB execution and network connectors disabled. Coverage includes spline/quick/imported power mapping, invalid LUT rejection, configurable coverage, compact job details, restart permission persistence, and the global-stop latch. The subsequent 0.1 mm warning-tolerance change passed all 14 targeted position/bounds tests. Portal JavaScript syntax and public-document links passed checks. No motion, emission, or physical stop test was performed.
 
 The offline generator produced a 1,351-entry JSON LUT for the reference profile. Values above the measured current range remain extrapolated estimates. Public documentation was checked for stale calibration controls and source-provenance material. Activation is separate from these test results.
+
+- 2026-12-11 camera orientation: 19 targeted tests passed on isolated Pi staging, covering all 16 rotation/flip combinations, persistence, rejected invalid rotations, and disabled/stale camera behavior. JavaScript syntax passed. No laser hardware actions; live camera activation pending.

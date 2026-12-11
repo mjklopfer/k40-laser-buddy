@@ -120,3 +120,5 @@ Completed G-code/RD jobs can be prepared again in the same queue entry. Successf
 - Show contextual network failures near the top; transient refresh alerts clear after reconnection.
 - Apply a 0.1 mm advisory boundary tolerance and suppress negative-zero display artifacts.
 - Add public user/calibration guides and remove private provenance from release-facing files.
+
+- 2026-12-11: Added persistent camera rotation and horizontal/vertical mirroring in Configuration; transforms apply before JPEG encoding to both preview and stream.

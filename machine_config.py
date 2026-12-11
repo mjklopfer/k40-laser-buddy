@@ -27,6 +27,9 @@ class CameraConfig(BaseModel):
     enabled: bool = True
     source: Literal['picamera2'] = 'picamera2'
     camera_index: int = Field(default=0, ge=0, le=15)
+    rotation: Literal[0, 90, 180, 270] = 0
+    flip_horizontal: bool = False
+    flip_vertical: bool = False
 
 
 class DangerousOptions(BaseModel):

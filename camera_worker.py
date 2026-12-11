@@ -20,6 +20,19 @@ def status(**values):
     atomic(DATA / "camera.json", json.dumps(values).encode())
 
 
+def orient_frame(frame, settings):
+    """Rotate clockwise, then mirror in the displayed coordinate system."""
+    import cv2
+    rotations = {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180,
+                 270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+    if settings.rotation:
+        frame = cv2.rotate(frame, rotations[settings.rotation])
+    if settings.flip_horizontal or settings.flip_vertical:
+        axis = -1 if settings.flip_horizontal and settings.flip_vertical else (1 if settings.flip_horizontal else 0)
+        frame = cv2.flip(frame, axis)
+    return frame
+
+
 def main():
     camera = None
     selected = None
@@ -45,13 +58,13 @@ def main():
                 config=camera.create_video_configuration(main={"size":(960,720),"format":"RGB888"},
                                                          controls={"FrameRate":10},buffer_count=3)
                 camera.configure(config);camera.start()
-            frame = camera.capture_array()
+            frame = orient_frame(camera.capture_array(), settings)
             ok, jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
             if not ok:
                 raise RuntimeError("JPEG encoding failed")
             atomic(DATA / "camera.jpg", jpeg.tobytes())
             status(ok=True, enabled=True, camera_index=selected, available_cameras=available,
-                   frame_time=time.time(), width=960, height=720, error=None)
+                   frame_time=time.time(), width=frame.shape[1], height=frame.shape[0], error=None)
             time.sleep(0.15)
     except Exception as exc:
         status(ok=False, frame_time=0, error=str(exc))

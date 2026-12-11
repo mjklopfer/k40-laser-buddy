@@ -18,7 +18,7 @@ The current direct G-code connection uses a GRBL-compatible TCP capture interfac
 - Converts supported G-code and Ruida RD files into Nano commands using MeerK40t.
 - Provides an optional Ruida UDP pathway for receiving jobs into the queue and preparing them for Nano execution.
 - Runs prepared jobs through one USB worker, with Start, Abort, rerun, and execution history.
-- Shows a Pi CSI camera stream. Disabling the camera hides its panel and releases the space for the queue.
+- Shows a Pi CSI camera stream with persistent rotation and horizontal/vertical flip settings for camera mounting orientation. Disabling the camera hides its panel and releases the space for the queue.
 - Supports Lihuiyu Nano **M2 and M3** board profiles for laser control, with front-panel power control available for both.
 - Supports optional **PWM laser-power control on compatible M3 boards**, when the board capability and physical power-control wiring are configured for it.
 - Provides **measured-current power calibration**: record tube current at known PWM settings, then use the calibration to map requested power to a target current and the corresponding PWM control value. Choose a lookup table or a simpler two-line calibration, with configurable normal and overdrive limits. Tube current is the output proxy; optical power is not measured.
