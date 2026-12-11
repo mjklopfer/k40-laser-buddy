@@ -24,6 +24,8 @@ The current direct G-code connection uses a GRBL-compatible TCP capture interfac
 - Provides **measured-current power calibration**: record tube current at known PWM settings, then use the calibration to map requested power to a target current and the corresponding PWM control value. Choose a lookup table or a simpler two-line calibration, with configurable normal and overdrive limits. Tube current is the output proxy; optical power is not measured.
 - Offers normal XY homing and an optional laser-off return to the job's starting zero after completion.
 - Flags negative positions and positions beyond configured bed dimensions with yellow advisory warnings.
+- Stores calibration presets for backlash and other experimental compensation factors; these settings are available for development but are not yet applied to motion.
+- Records optional air-assist and exhaust hardware, connection type, and port settings. Accessory switching is not implemented; G-code air-assist commands currently require external/manual handling or are rejected.
 - Exposes REST and optional authenticated MCP access for configuration, actions, and diagnostics.
 
 ## Workflow
@@ -151,3 +153,8 @@ and queue-managed execution described above. See [USB bridge plan](USB_BRIDGE_PL
 
 The external K40 Whisperer transport library used by the current Pi USB worker
 is a separate dependency; it does not mean the planned desktop bridge exists.
+
+Additional planned work includes applying validated backlash and other motion
+compensation, plus air-assist/exhaust output drivers for supported accessory
+hardware. Saving a hardware port or calibration value does not currently
+activate these functions.
