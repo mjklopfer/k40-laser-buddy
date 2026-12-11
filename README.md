@@ -2,7 +2,9 @@
 
 A Linux / Raspberry Pi project for controlling a K40 laser cutter over a network from LightBurn or other software, with a dashboard and webcam monitoring inside the cutter. Supports Lihuiyu M2/M3 Nano controllers through a queued-job workflow.
 
-Send a job from LightBurn or upload a file, review its conversion settings, and run it through a dedicated USB worker. The browser brings the queue, camera, controller status, and diagnostics together.
+The software running on the Raspberry Pi accepts **Ruida RD (`.rd`) and G-code files**, queues them, and translates supported job commands into **Lhymicro-GL**, the language used by the stock Lihuiyu M2/M3 Nano controller. Translation uses the external MeerK40t dependency. After preparation and Start, the Pi sends the resulting controller packets **directly over its USB connection to the laser cutter**. The Nano does not interpret G-code or Ruida files itself.
+
+Send a job from LightBurn or upload a file, review its conversion settings, and run it through the dedicated USB worker. The browser brings the queue, camera, controller status, and diagnostics together. File translation and live network capture are separate capabilities: live LightBurn Ruida interoperability testing remains incomplete; see the supported paths below.
 
 > **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser can start a fire or cause serious injury. Stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
 
