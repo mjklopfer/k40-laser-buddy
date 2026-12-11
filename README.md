@@ -90,7 +90,9 @@ Bed warnings use a 0.1 mm tolerance and are advisory; they do not know a complet
 
 > **DANGER — CLASS IV / CLASS 4 LASER HAZARDS**
 >
-> Use of a Class IV laser is inherently dangerous. K40 machines can add further uncertainty: some models lack effective interlocks, motion-control quality varies, and repairs, modifications, hacks, and custom wiring can change how a machine behaves. Laser exposure, fire, electrical hazards, fumes, unexpected motion, and control failures can cause serious injury, property damage, or death.
+> A K40 laser cutter, like other laser cutters, uses a concentrated beam of light to heat and cut material. Materials processed in a K40 can be combustible or capable of smoldering and igniting. **Laser cutting is inherently dangerous, with or without this software integrated into your workflow.** The beam can ignite the workpiece, debris, or nearby materials; operation requires continuous supervision.
+>
+> Use of a Class IV laser presents serious hazards. K40 machines can add further uncertainty: some models lack effective interlocks, motion-control quality varies, and repairs, modifications, hacks, and custom wiring can change how a machine behaves. Laser exposure, fire, electrical hazards, fumes, unexpected motion, and control failures can cause serious injury, property damage, or death.
 >
 > This solution is provided **free of charge as a concept and design example**, **AS IS and AS AVAILABLE**, without warranties or guarantees of any kind. To the fullest extent permitted by applicable law, the authors and contributors assume no liability for use of this solution, in part or in whole. Evaluate it, modify it for your needs and setup, and independently verify your hardware, wiring, safeguards, software, and operating procedures. You accept sole responsibility for installation, modification, operation, supervision, use, and misuse.
 >
