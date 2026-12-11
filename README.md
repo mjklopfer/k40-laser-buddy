@@ -4,7 +4,7 @@ A Linux / Raspberry Pi project for controlling a K40 laser cutter over a network
 
 The Raspberry Pi **receives job code directly over the network from LightBurn or other compatible software**, and also accepts **uploaded G-code and Ruida RD (`.rd`) files**. Incoming jobs enter a persistent queue. The Pi performs post-processing and translates supported commands into **Lhymicro-GL**, the language used by the stock Lihuiyu M2/M3 Nano controller, using the external MeerK40t dependency. It then manages job execution and sends the resulting controller packets **directly over USB from the Pi to the laser cutter**.
 
-The current direct G-code connection uses a GRBL-compatible TCP capture interface: receiving a transfer queues the job for preparation and execution on the Pi. The dashboard brings post-processing settings, Start, Abort, rerun, job history, camera monitoring, and controller status together. Receiving code is not the same as immediately executing each incoming command. The optional Ruida network capture path remains incompletely tested with LightBurn; see the supported paths below.
+The current direct G-code connection uses a GRBL-compatible TCP capture interface: receiving a transfer queues the job for preparation and execution on the Pi. The dashboard brings post-processing settings, Start, Abort, rerun, job history, camera monitoring, and controller status together. Receiving code is not the same as immediately executing each incoming command.
 
 > **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser cutter can start a fire or cause serious injury. Use common sense—stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
 
@@ -16,7 +16,7 @@ The current direct G-code connection uses a GRBL-compatible TCP capture interfac
 
 - Receives job code directly from LightBurn or other compatible software over the network, alongside manual file uploads, into a persistent queue.
 - Converts supported G-code and Ruida RD files into Nano commands using MeerK40t.
-- Provides an optional Ruida UDP capture pathway; live LightBurn Ruida validation remains deferred.
+- Provides an optional Ruida UDP pathway for receiving jobs into the queue and preparing them for Nano execution.
 - Runs prepared jobs through one USB worker, with Start, Abort, rerun, and execution history.
 - Shows a Pi CSI camera stream. Disabling the camera hides its panel and releases the space for the queue.
 - Supports Lihuiyu Nano **M2 and M3** board profiles for laser control, with front-panel power control available for both.
@@ -52,7 +52,7 @@ A completed prepared job offers **Start Rerun** using its saved plan. Re-prepari
 | Input or feature | Current scope |
 | --- | --- |
 | G-code files / GRBL TCP | Supported subset; capture, prepare, then execute on the Pi |
-| Ruida RD files / UDP | Capture and offline translation; LightBurn interoperability testing incomplete |
+| Ruida RD files / UDP | Implemented job capture, queued preparation, and translation to Nano commands |
 | EGV/raw upload | Storage and inspection; execution of an exported EGV depends on its matching locally archived plan; arbitrary EGV is not a general execution path |
 | M2 / M3 selection | Manual configuration; shared USB identity does not identify the board model |
 | M3 PWM | Encoded through the upstream driver; machine-specific electrical calibration remains necessary |
@@ -146,6 +146,19 @@ and independent PWM ceilings bound the generated commands.
 [Commanded Return to Home](RETURN_POSITION.md) returns to the calculated job
 origin. Missed steps, belt slip, or manual movement can invalidate that position;
 the return does not run a limit-switch homing cycle.
+
+## LightBurn licensing and Ruida validation
+
+The Ruida job-capture and RD-to-Nano translation pathway is implemented.
+End-to-end interoperability with a live LightBurn Ruida connection remains
+untested; the development installation has a Core license. This is a validation
+item, not an indication that the Ruida intake/translation code is absent.
+
+LightBurn **Core** supports the GRBL/G-code pathway. Selecting a **Ruida** device
+requires **LightBurn Pro**, or a legacy license with DSP support. Your LightBurn
+license therefore affects which connector you can use; Core users can use the
+G-code network-transfer or file-upload workflow. This project does not supply
+or unlock a LightBurn license.
 
 ## In development / planned: native M2/M3 desktop USB bridge
 
