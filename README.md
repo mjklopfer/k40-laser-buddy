@@ -19,7 +19,9 @@ The current direct G-code connection uses a GRBL-compatible TCP capture interfac
 - Provides an optional Ruida UDP capture pathway; live LightBurn Ruida validation remains deferred.
 - Runs prepared jobs through one USB worker, with Start, Abort, rerun, and execution history.
 - Shows a Pi CSI camera stream. Disabling the camera hides its panel and releases the space for the queue.
-- Supports front-panel power control or configured M3 PWM power control.
+- Supports Lihuiyu Nano **M2 and M3** board profiles for laser control, with front-panel power control available for both.
+- Supports optional **PWM laser-power control on compatible M3 boards**, when the board capability and physical power-control wiring are configured for it.
+- Provides **measured-current power calibration**: record tube current at known PWM settings, then use the calibration to map requested power to a target current and the corresponding PWM control value. Choose a lookup table or a simpler two-line calibration, with configurable normal and overdrive limits. Tube current is the output proxy; optical power is not measured.
 - Offers normal XY homing and an optional laser-off return to the job's starting zero after completion.
 - Flags negative positions and positions beyond configured bed dimensions with yellow advisory warnings.
 - Exposes REST and optional authenticated MCP access for configuration, actions, and diagnostics.
