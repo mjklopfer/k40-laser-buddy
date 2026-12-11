@@ -1,0 +1,128 @@
+# K40 Laser Buddy (`k40-laser-buddy`)
+
+A Linux / Raspberry Pi project for controlling a K40 laser cutter over a network from LightBurn or other software, with a dashboard and webcam monitoring inside the cutter. Supports Lihuiyu M2/M3 Nano controllers through a queued-job workflow.
+
+Send a job from LightBurn or upload a file, review its conversion settings, and run it through a dedicated USB worker. The browser brings the queue, camera, controller status, and diagnostics together.
+
+> **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser can start a fire or cause serious injury. Stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
+
+**Experimental hardware-control software and design reference—not a certified machine control or safety system.** Read the [hazard and liability disclaimer](#laser-hazards-assumption-of-risk-and-liability-disclaimer) before connecting hardware.
+
+[User guide](USER_GUIDE.md) · [G-code specification](GCODE_REFERENCE.md) · [API/MCP reference](API_AI.md) · [Validation](VALIDATION.md) · [Roadmap](TODO.md)
+
+## What it does
+
+- Accepts G-code uploads and LightBurn GRBL network transfers into a persistent queue.
+- Converts supported G-code and Ruida RD files into Nano commands using MeerK40t.
+- Provides an optional Ruida UDP capture pathway; live LightBurn Ruida validation remains deferred.
+- Runs prepared jobs through one USB worker, with Start, Abort, rerun, and execution history.
+- Shows a Pi CSI camera stream. Disabling the camera hides its panel and releases the space for the queue.
+- Supports front-panel power control or configured M3 PWM power control.
+- Offers normal XY homing and an optional laser-off return to the job's starting zero after completion.
+- Flags negative positions and positions beyond configured bed dimensions with yellow advisory warnings.
+- Exposes REST and optional authenticated MCP access for configuration, actions, and diagnostics.
+
+## Workflow
+
+```text
+LightBurn / file upload → Queue → Prepare Nano → Start → Finishing → Completed
+                                      ↓
+                           Original / plan / EGV downloads
+```
+
+By default, receiving a job does not run it. Software laser permission is disabled on first startup. Later worker restarts restore the saved setting; faults clear permission unless an explicitly configured automation subsequently re-enables it. Front-panel power is the preparation default, and all six dangerous automation options default to false.
+
+**Prepare Nano: Post-processing Settings** lets you review power handling, input scaling, M4 conversion, and the end-of-job action. **Commanded Return to Home** means a laser-off move to the job's starting zero; it does not run the limit-switch homing routine. **Stay at Endpoint** leaves the head at the file's final position.
+
+A completed prepared job offers **Start Rerun** using its saved plan. Re-preparing a completed job keeps the same queue entry, records the previous run, and changes the button to **Start**.
+
+## Supported paths
+
+| Input or feature | Current scope |
+| --- | --- |
+| G-code files / GRBL TCP | Supported subset; capture, prepare, then execute on the Pi |
+| Ruida RD files / UDP | Capture and offline translation; LightBurn interoperability testing incomplete |
+| EGV/raw upload | Storage and inspection; execution of an exported EGV depends on its matching locally archived plan; arbitrary EGV is not a general execution path |
+| K40 Whisperer | Export/upload workflow; no desktop virtual-USB bridge |
+| M2 / M3 selection | Manual configuration; shared USB identity does not identify the board model |
+| M3 PWM | Encoded through the upstream driver; machine-specific electrical calibration remains necessary |
+| Rotary | Saved mode and Y scaling; normal XY homing still involves Y and is not X-only |
+| Air assist / exhaust | Inventory/settings only; no accessory output driver |
+| Backlash / ignition / experimental compensation | Stored settings, not applied to motion |
+
+See the [user guide](USER_GUIDE.md) for exact operating behavior and limitations. DragonDrop, native USB-over-network, and layer-boundary front-panel power prompts are not integrated.
+
+## Requirements and setup
+
+The development setup uses a Raspberry Pi 3B+, a Trixie-based Linux system, Python 3.13, an OV5647 CSI camera, and an M3 Nano. This is a tested reference setup, not a claim of universal compatibility. M2 operation and other machines require their own validation.
+
+**MeerK40t 0.9.9100 is the required, tested baseline for this snapshot. Obtain it from the [upstream MeerK40t project](https://github.com/meerk40t/meerk40t).** It is not vendored here; other versions have not been established as compatible. The worker also uses external **K40 Whisperer 0.71** transport code from the Scorch Works project; see [upstream attribution](THIRD_PARTY.md).
+
+Start with [Installation and deployment](USER_GUIDE.md#components-and-installation-scope). The checked-in service units and deployment scripts contain reference-machine paths and account names. Adapt and review them before installation; they are not a universal installer.
+
+The portal normally listens at `http://<pi-address>:8080/`. G-code capture uses TCP **2323**. No service should be exposed directly to the public Internet. Optional MCP/API bearer authentication does not protect every browser or connector endpoint.
+
+> **Camera mounting warning:** Keep the camera, mount, and cables out of the laser beam path and its full travel envelope. Damage to your webcam or other equipment is your responsibility—not the authors’ or contributors’.
+
+## Defaults and configuration
+
+The portal manages `machine-config.json` under its configured data directory. Machine configuration can also be read or written through `/api/v1/machine-config`.
+
+| Setting | Default |
+| --- | --- |
+| Bed size | 300 × 200 mm |
+| Active machine mode on a new installation | Flatbed |
+| Power control | Front panel |
+| G-code S maximum | 1000 |
+| Y scale | 1 |
+| End-of-job action | Commanded Return to Home: job starting zero |
+| PWM request mapping | 0–100% requested → 0–19 mA target → inverse calibration LUT |
+| Requests above 100% | Disabled |
+| Dangerous automation options | All disabled |
+
+Bed warnings use a 0.1 mm tolerance and are advisory; they do not know a complete physical start offset or prevent overtravel. PWM mapping defaults are development-machine assumptions, not a tube rating or a calibration transferable to another cutter. See [power calibration](POWER_CALIBRATION.md).
+
+## Laser hazards, assumption of risk, and liability disclaimer
+
+> **DANGER — CLASS IV / CLASS 4 LASER HAZARDS**
+>
+> Use of a Class IV laser is inherently dangerous. K40 machines can add further uncertainty: some models lack effective interlocks, motion-control quality varies, and repairs, modifications, hacks, and custom wiring can change how a machine behaves. Laser exposure, fire, electrical hazards, fumes, unexpected motion, and control failures can cause serious injury, property damage, or death.
+>
+> This project is provided **AS IS and AS AVAILABLE**, as an experimental design reference, without warranties or guarantees of any kind. Evaluate it, modify it for your needs and setup, and independently verify your hardware, wiring, safeguards, software, and operating procedures. You accept sole responsibility for installation, modification, operation, supervision, use, and misuse.
+>
+> **To the fullest extent permitted by applicable law, the authors and contributors accept ZERO responsibility—none, zilch, nada—and disclaim all liability for any claim, loss, injury, property damage, death, or other damage arising from or related to this project or any part of it, whether used as supplied, modified, combined with other systems, or misused. They are not liable for ANYTHING you do with it.**
+>
+> **By downloading, using, modifying, or incorporating this project or any part of it, you acknowledge these hazards, accept the risks, and agree to these terms to the fullest extent permitted by applicable law. If you do not accept them, do not use the project.**
+
+Software Abort, camera monitoring, and software permission switches do not replace physical interlocks or emergency stopping equipment. Do not leave an operating laser unattended. The hazard class of an accessible beam and the classification of a complete enclosed product are not necessarily the same.
+
+## Development, validation, and contributions
+
+The staging suite covers simulated USB behavior, calibration validation, conversion, queue handling, and transport tests. Current results are recorded in the validation log. These tests do not establish safety or validate every controller/firmware combination. Operator observations and remaining physical checks are recorded in [VALIDATION.md](VALIDATION.md).
+
+Run tests in an isolated staging environment with hardware/connectors disabled:
+
+```sh
+K40_USB_ENABLED=0 K40_RUIDA_ENABLED=0 K40_GCODE_ENABLED=0 python -m pytest -q
+```
+
+Reports should include the board model, software versions, input file or minimal reproduction, preparation settings, and relevant logs. Remove credentials and private data before sharing logs. Do not include a successful motion or laser-emission claim unless it was actually observed.
+
+Use [TODO.md](TODO.md) for planned work and [DESIGN_REVIEW.md](DESIGN_REVIEW.md) for evaluated proposals. The detailed history includes development-specific observations; the user guide describes the current workflow.
+
+## Dependencies and licensing
+
+See [THIRD_PARTY.md](THIRD_PARTY.md) for runtime dependencies and other GitHub projects consulted, and [requirements-installed.txt](requirements-installed.txt) for the development environment's pip snapshot. Preserve upstream notices and comply with each dependency's license.
+
+**Publication preparation:** this repository does not yet include a project `LICENSE` file. The maintainer must select the project's distribution license before describing it as licensed open-source software. The liability disclaimer is not a substitute for a license and does not alter third-party licenses.
+
+## Power calibration and position reference
+
+See [Calibration guide](CALIBRATION_GUIDE.md) for the default spline LUT, quick
+two-point calibration, read-only curve display, and JSON import/export. The
+current reference defines 100% requested power; the configured overdrive maximum
+and independent PWM ceilings bound the generated commands.
+
+[Commanded Return to Home](RETURN_POSITION.md) returns to the calculated job
+origin. Missed steps, belt slip, or manual movement can invalidate that position;
+the return does not run a limit-switch homing cycle.

@@ -1,0 +1,39 @@
+{
+  "schema": "k40-laser-buddy.power-calibration",
+  "version": 1,
+  "reference_current_ma": 19,
+  "calibration_points": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      30,
+      12.5
+    ],
+    [
+      48,
+      19
+    ],
+    [
+      50,
+      19.5
+    ],
+    [
+      60,
+      22.5
+    ],
+    [
+      70,
+      24.5
+    ]
+  ]
+}

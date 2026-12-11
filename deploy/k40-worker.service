@@ -1,0 +1,26 @@
+[Unit]
+Description=K40 Laser Buddy single-owner Nano USB worker
+After=network.target
+
+[Service]
+User=mklopfer
+Group=mklopfer
+SupplementaryGroups=k40usb
+WorkingDirectory=/home/mklopfer/k40-controller/app
+Environment=K40_USB_ENABLED=1
+Environment=K40_ALLOW_LASER=0
+Environment=K40_WORKER_DATA=/home/mklopfer/k40-controller/worker-data
+RuntimeDirectory=k40-worker
+RuntimeDirectoryMode=0700
+ExecStart=/home/mklopfer/k40-controller/.venv/bin/python -m uvicorn nano_worker:app --uds /run/k40-worker/api.sock --workers 1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=8
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/mklopfer/k40-controller/worker-data /run/k40-worker
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

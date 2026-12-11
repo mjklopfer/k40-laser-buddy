@@ -1,0 +1,26 @@
+[Unit]
+Description=K40 CSI camera snapshot worker
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+User=mklopfer
+Group=mklopfer
+SupplementaryGroups=video render
+WorkingDirectory=/home/mklopfer/k40-controller/app
+Environment=K40_CAMERA_DIR=/run/k40-camera
+RuntimeDirectory=k40-camera
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ExecStart=/home/mklopfer/k40-controller/.venv/bin/python camera_worker.py
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run/k40-camera
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

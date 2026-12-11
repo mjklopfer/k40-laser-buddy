@@ -1,0 +1,24 @@
+[Unit]
+Description=K40 Laser Buddy portal and queue-only Ruida connector
+After=network.target
+
+[Service]
+User=mklopfer
+Group=mklopfer
+WorkingDirectory=/home/mklopfer/k40-controller/app
+Environment=K40_DATA=/home/mklopfer/k40-controller/data
+Environment=K40_CAMERA_DIR=/run/k40-camera
+Environment=K40_RUIDA_ENABLED=1
+Environment=K40_GCODE_ENABLED=1
+ExecStart=/home/mklopfer/k40-controller/.venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8080 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/mklopfer/k40-controller/data
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

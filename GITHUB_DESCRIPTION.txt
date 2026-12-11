@@ -1,0 +1,1 @@
+Linux / Raspberry Pi software to control a K40 laser cutter over a network from LightBurn or other tools, with a job queue, Nano translation, web dashboard, API/MCP access, and internal webcam monitoring. Experimental design reference.

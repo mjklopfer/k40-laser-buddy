@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/
+worker-data/
+*.sqlite3*
+*.log
+.env
+*.pem
+*_ed25519
+*.tar.gz
