@@ -17,6 +17,16 @@
 - Validate sustained camera/network/USB load, power-loss and recovery behavior.
 - Consider preset export/delete, schema migration and provenance hashes.
 
+## Planned: general USB webcam support
+
+Status: not implemented. The current camera service uses Picamera2 for CSI capture.
+
+- Add a Linux V4L2/OpenCV capture backend for common UVC USB webcams on Raspberry Pi OS Trixie 64-bit, alongside the existing Picamera2 backend.
+- Discover available cameras and let users select CSI or USB in Configuration, preferably using stable device identifiers across reboots.
+- Support available resolution/frame-rate settings and feed the existing dashboard preview and MJPEG endpoint.
+- Preserve silent camera-disabled behavior; handle missing cameras, disconnects, reconnects, and capture failures clearly without interrupting laser jobs.
+- Document service-user device permissions and verify multiple camera models, USB bandwidth, CPU load, and concurrent camera/laser operation on the Pi 3B+.
+
 ## Consider: front-panel power changes between operations
 
 Status: not implemented; future feature for consideration.
