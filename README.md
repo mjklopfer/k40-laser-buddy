@@ -66,6 +66,8 @@ See the [user guide](USER_GUIDE.md) for exact operating behavior and limitations
 
 The development setup uses a Raspberry Pi 3B+, a 64-bit Trixie-based Linux system, Python 3.13, an OV5647 CSI camera, and an M3 Nano. This is a tested reference setup, not a claim of universal compatibility. M2 operation and other machines require their own validation.
 
+**Camera orientation:** In **Configuration → Camera**, save 0°, 90°, 180°, or 270° clockwise rotation and optional horizontal/vertical flips. For an upside-down mount, start with 180°. Settings persist across restarts and apply to the dashboard and MJPEG stream. See [camera rotation and mirroring](USER_GUIDE.md#camera-rotation-and-mirroring).
+
 **Camera compatibility:** Camera monitoring was tested with an **OV5647 CSI camera on Raspberry Pi running Trixie 64-bit**. The implementation uses Picamera2; other CSI cameras supported by that stack are expected to be usable, but have not been tested with this project and must support its capture configuration. Compatibility with Raspberry Pi OS alone does not guarantee compatibility with this camera service. General support for common USB webcams is a planned extension; a generic USB-camera capture backend is not currently implemented.
 
 **MeerK40t 0.9.9100 is the required, tested baseline for this snapshot. Obtain it from the [upstream MeerK40t project](https://github.com/meerk40t/meerk40t).** It is not vendored here; other versions have not been established as compatible. The worker also uses external **K40 Whisperer 0.71** transport code from the Scorch Works project; see [upstream attribution](THIRD_PARTY.md).
@@ -114,7 +116,7 @@ Bed warnings use a 0.1 mm tolerance and are advisory; they do not know a complet
 >
 > **By downloading, using, modifying, or incorporating this project or any part of it, you acknowledge these hazards, accept the risks, and agree to these terms to the fullest extent permitted by applicable law. If you do not accept them, do not use the project.**
 
-Software Abort of jobs in progress and software emergency-stop functions may fail or be delayed; they do not guarantee that laser emission or motion will stop. The software-malfunction liability disclaimer above includes failures of these functions. Software Abort, software emergency-stop functions, camera monitoring, and software permission switches do not replace physical interlocks or hardware emergency-stop equipment. Do not leave an operating laser unattended. The hazard class of an accessible beam and the classification of a complete enclosed product are not necessarily the same.
+Software Abort of jobs in progress and software emergency-stop functions may fail or be delayed; they do not guarantee that laser emission or motion will stop. The software-malfunction liability disclaimer above includes failures of these functions. Software Abort, software emergency-stop functions, camera monitoring, and software permission switches do not replace physical interlocks or hardware emergency-stop equipment. Do not leave an operating laser cutter unattended. The hazard class of an accessible beam and the classification of a complete enclosed product are not necessarily the same.
 
 ## Development, validation, and contributions
 
