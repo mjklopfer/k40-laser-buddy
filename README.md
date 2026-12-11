@@ -64,7 +64,9 @@ See the [user guide](USER_GUIDE.md) for exact operating behavior and limitations
 
 ## Requirements and setup
 
-The development setup uses a Raspberry Pi 3B+, a Trixie-based Linux system, Python 3.13, an OV5647 CSI camera, and an M3 Nano. This is a tested reference setup, not a claim of universal compatibility. M2 operation and other machines require their own validation.
+The development setup uses a Raspberry Pi 3B+, a 64-bit Trixie-based Linux system, Python 3.13, an OV5647 CSI camera, and an M3 Nano. This is a tested reference setup, not a claim of universal compatibility. M2 operation and other machines require their own validation.
+
+**Camera compatibility:** Camera monitoring was tested with an **OV5647 CSI camera on Raspberry Pi running Trixie 64-bit**. The implementation uses Picamera2; other CSI cameras supported by that stack are expected to be usable, but have not been tested with this project and must support its capture configuration. Compatibility with Raspberry Pi OS alone does not guarantee compatibility with this camera service. General support for common USB webcams is a planned extension; a generic USB-camera capture backend is not currently implemented.
 
 **MeerK40t 0.9.9100 is the required, tested baseline for this snapshot. Obtain it from the [upstream MeerK40t project](https://github.com/meerk40t/meerk40t).** It is not vendored here; other versions have not been established as compatible. The worker also uses external **K40 Whisperer 0.71** transport code from the Scorch Works project; see [upstream attribution](THIRD_PARTY.md).
 

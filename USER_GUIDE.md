@@ -184,3 +184,11 @@ permission after worker reset, and home-before-job for flatbed or rotary.
 Keep backups of originals, plans, persistent configuration/database and worker
 state. The [validation record](VALIDATION.md) distinguishes software tests from
 physical verification; the [roadmap](TODO.md) tracks unfinished integrations.
+
+### Camera compatibility
+
+Tested camera: OV5647 CSI on Raspberry Pi with Trixie 64-bit. The current
+service uses Picamera2. Other compatible CSI cameras are expected to work
+subject to capture-configuration support, but are untested. General USB webcam
+support requires an additional capture backend and is planned; an OS-supported
+USB camera is not automatically supported by the current portal camera service.
