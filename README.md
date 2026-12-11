@@ -2,9 +2,9 @@
 
 A Linux / Raspberry Pi project for controlling a K40 laser cutter over a network from LightBurn or other software, with a dashboard and webcam monitoring inside the cutter. Supports Lihuiyu M2/M3 Nano controllers through a queued-job workflow.
 
-The software running on the Raspberry Pi accepts **Ruida RD (`.rd`) and G-code files**, queues them, and translates supported job commands into **Lhymicro-GL**, the language used by the stock Lihuiyu M2/M3 Nano controller. Translation uses the external MeerK40t dependency. After preparation and Start, the Pi sends the resulting controller packets **directly over its USB connection to the laser cutter**. The Nano does not interpret G-code or Ruida files itself.
+The Raspberry Pi **receives job code directly over the network from LightBurn or other compatible software**, and also accepts **uploaded G-code and Ruida RD (`.rd`) files**. Incoming jobs enter a persistent queue. The Pi performs post-processing and translates supported commands into **Lhymicro-GL**, the language used by the stock Lihuiyu M2/M3 Nano controller, using the external MeerK40t dependency. It then manages job execution and sends the resulting controller packets **directly over USB from the Pi to the laser cutter**.
 
-Send a job from LightBurn or upload a file, review its conversion settings, and run it through the dedicated USB worker. The browser brings the queue, camera, controller status, and diagnostics together. File translation and live network capture are separate capabilities: live LightBurn Ruida interoperability testing remains incomplete; see the supported paths below.
+The current direct G-code connection uses a GRBL-compatible TCP capture interface: receiving a transfer queues the job for preparation and execution on the Pi. The dashboard brings post-processing settings, Start, Abort, rerun, job history, camera monitoring, and controller status together. Receiving code is not the same as immediately executing each incoming command. The optional Ruida network capture path remains incompletely tested with LightBurn; see the supported paths below.
 
 > **Never operate the laser cutter unattended.** Network access gives you flexibility in where you control the machine; it does not make unattended operation safe. An operating laser cutter can start a fire or cause serious injury. Use common sense—stay nearby and able to intervene immediately. A webcam is a monitoring aid, not a substitute for direct supervision.
 
@@ -14,7 +14,7 @@ Send a job from LightBurn or upload a file, review its conversion settings, and 
 
 ## What it does
 
-- Accepts G-code uploads and LightBurn GRBL network transfers into a persistent queue.
+- Receives job code directly from LightBurn or other compatible software over the network, alongside manual file uploads, into a persistent queue.
 - Converts supported G-code and Ruida RD files into Nano commands using MeerK40t.
 - Provides an optional Ruida UDP capture pathway; live LightBurn Ruida validation remains deferred.
 - Runs prepared jobs through one USB worker, with Start, Abort, rerun, and execution history.
@@ -27,9 +27,14 @@ Send a job from LightBurn or upload a file, review its conversion settings, and 
 ## Workflow
 
 ```text
-LightBurn / file upload → Queue → Prepare Nano → Start → Finishing → Completed
-                                      ↓
-                           Original / plan / EGV downloads
+LightBurn / compatible software network transfer ─┐
+                                                 ├→ Queue → Post-process / translate
+G-code / Ruida RD file upload ─────────────────────┘                  ↓
+                                                      Start → Pi USB → K40 Nano
+                                                                    ↓
+                                                      Finishing → Completed
+
+Original / compiled plan / EGV downloads are available from the queue.
 ```
 
 By default, receiving a job does not run it. Software laser permission is disabled on first startup. Later worker restarts restore the saved setting; faults clear permission unless an explicitly configured automation subsequently re-enables it. Front-panel power is the preparation default, and all six dangerous automation options default to false.
@@ -45,14 +50,13 @@ A completed prepared job offers **Start Rerun** using its saved plan. Re-prepari
 | G-code files / GRBL TCP | Supported subset; capture, prepare, then execute on the Pi |
 | Ruida RD files / UDP | Capture and offline translation; LightBurn interoperability testing incomplete |
 | EGV/raw upload | Storage and inspection; execution of an exported EGV depends on its matching locally archived plan; arbitrary EGV is not a general execution path |
-| K40 Whisperer | Export/upload workflow; no desktop virtual-USB bridge |
 | M2 / M3 selection | Manual configuration; shared USB identity does not identify the board model |
 | M3 PWM | Encoded through the upstream driver; machine-specific electrical calibration remains necessary |
 | Rotary | Saved mode and Y scaling; normal XY homing still involves Y and is not X-only |
 | Air assist / exhaust | Inventory/settings only; no accessory output driver |
 | Backlash / ignition / experimental compensation | Stored settings, not applied to motion |
 
-See the [user guide](USER_GUIDE.md) for exact operating behavior and limitations. DragonDrop, native USB-over-network, and layer-boundary front-panel power prompts are not integrated.
+See the [user guide](USER_GUIDE.md) for exact operating behavior and limitations. DragonDrop and layer-boundary front-panel power prompts are not integrated.
 
 ## Requirements and setup
 
@@ -134,3 +138,14 @@ and independent PWM ceilings bound the generated commands.
 [Commanded Return to Home](RETURN_POSITION.md) returns to the calculated job
 origin. Missed steps, belt slip, or manual movement can invalidate that position;
 the return does not run a limit-switch homing cycle.
+
+## In development / planned: native M2/M3 desktop USB bridge
+
+A separate desktop bridge is planned to let compatible LightBurn versions or
+K40 Whisperer use their native M2/M3 USB control through a network connection
+to the Pi. This virtual-USB / USB-over-network pathway is **not implemented**
+and is not required for the network job-intake, post-processing, translation,
+and queue-managed execution described above. See [USB bridge plan](USB_BRIDGE_PLAN.md).
+
+The external K40 Whisperer transport library used by the current Pi USB worker
+is a separate dependency; it does not mean the planned desktop bridge exists.
