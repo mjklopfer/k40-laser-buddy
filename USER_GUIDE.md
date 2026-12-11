@@ -121,7 +121,7 @@ that; do not interpret the warning as a modified homing protocol.
 
 ## Stop and fault recovery
 
-The red **STOP / ABORT** button at the top requests a worker/controller stop,
+The red **Emergency Stop** button at the top requests a worker/controller stop,
 disables software laser permission, and disconnects live control. A persistent
 worker stop latch prevents delayed starts or automatic restart. It does not
 delete queued work. Active aborted work returns to the queue for a deliberate
