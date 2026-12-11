@@ -76,7 +76,7 @@ Start with [Installation and deployment](USER_GUIDE.md#components-and-installati
 
 The portal normally listens at `http://<pi-address>:8080/`. G-code capture uses TCP **2323**. No service should be exposed directly to the public Internet. Optional MCP/API bearer authentication does not protect every browser or connector endpoint.
 
-> **Camera mounting warning:** Keep the camera, mount, and cables out of the laser beam path and its full travel envelope. Damage to your webcam or other equipment is your responsibility—not the authors’ or contributors’.
+> **Camera mounting warning:** Keep the camera, mount, and cables out of the laser beam path and its full travel envelope. Damage to your equipment is a consequence of your own actions and not the responsibility or fault of the authors or contributors of this project.
 
 ## Defaults and configuration
 
