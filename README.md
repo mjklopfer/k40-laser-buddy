@@ -60,6 +60,8 @@ The development setup uses a Raspberry Pi 3B+, a Trixie-based Linux system, Pyth
 
 Start with [Installation and deployment](USER_GUIDE.md#components-and-installation-scope). The checked-in service units and deployment scripts contain reference-machine paths and account names. Adapt and review them before installation; they are not a universal installer.
 
+> **Network security is your responsibility.** This system does not provide comprehensive built-in security or authentication for its dashboard and laser-control connectors. The optional MCP/API bearer key protects only selected endpoints; it does not secure the whole system. Restrict access with appropriate firewall rules and network isolation, and add authentication and encrypted transport where needed. Unauthorized or malicious access could operate your equipment and cause injury, fire, or property damage. Do not expose this system directly to the Internet.
+
 The portal normally listens at `http://<pi-address>:8080/`. G-code capture uses TCP **2323**. No service should be exposed directly to the public Internet. Optional MCP/API bearer authentication does not protect every browser or connector endpoint.
 
 > **Camera mounting warning:** Keep the camera, mount, and cables out of the laser beam path and its full travel envelope. Damage to your webcam or other equipment is your responsibility—not the authors’ or contributors’.
